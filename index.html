@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>მოტივაცია და დისციპლინა — ყოველდღიური შთაგონება</title>
+
+    <!-- Google Fonts: Noto Sans Georgian ქართული ტიპოგრაფიისთვის -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind კონფიგურაცია შრიფტისა და ანიმაციებისთვის -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Georgian"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200 relative overflow-x-hidden">
+
+    <!-- ფონური დეკორატიული ნათება -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div
+            class="absolute -top-32 left-1/2 -translate-x-1/2 w-[36rem] h-[24rem] bg-amber-500/10 rounded-full blur-3xl">
+        </div>
+        <div class="absolute bottom-0 right-0 w-[28rem] h-[20rem] bg-indigo-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- მთავარი კონტეინერი -->
+    <main class="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-grow">
+
+        <!-- სათაურის ბლოკი (Header) -->
+        <header class="text-center mb-10 sm:mb-12">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/70 text-amber-400 text-xs font-medium tracking-wide mb-4 shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span>ყოველდღიური ძალა და ფოკუსი</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
+                მოტივაცია და დისციპლინა
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                მოტივაცია გეხმარება დაწყებაში, დისციპლინა კი გაგრძელებაში. იპოვე შენი დღის მთავარი ფრაზა.
+            </p>
+        </header>
+
+        <!-- კატეგორიების ფილტრი -->
+        <nav aria-label="კატეგორიების ფილტრი" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8">
+            <button data-category="ყველა"
+                class="category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20">
+                ყველა
+            </button>
+            <button data-category="დისციპლინა"
+                class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:bg-slate-800 hover:text-white">
+                დისციპლინა
+            </button>
+            <button data-category="მოტივაცია"
+                class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:bg-slate-800 hover:text-white">
+                მოტივაცია
+            </button>
+            <button data-category="ნებისყოფა"
+                class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:bg-slate-800 hover:text-white">
+                ნებისყოფა
+            </button>
+        </nav>
+
+        <!-- მთავარი ციტატის ბარათი -->
+        <section aria-label="მთავარი ციტატა"
+            class="bg-slate-800/80 backdrop-blur-md border border-slate-700/60 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-slate-950/50 transition-all duration-300">
+
+            <!-- ზედა პანელი: კატეგორიის ტეგი და მრიცხველი -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <span id="quote-category"
+                    class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/25">
+                    დისციპლინა
+                </span>
+                <span id="quote-counter" class="text-xs text-slate-400 font-medium">
+                    1 / 24
+                </span>
+            </div>
+
+            <!-- ციტატის ტექსტი და ავტორი (ანიმაციური კონტეინერი) -->
+            <div id="quote-content"
+                class="transition-opacity duration-300 opacity-100 min-h-[140px] sm:min-h-[150px] flex flex-col justify-center">
+                <div class="relative">
+                    <svg class="w-8 h-8 text-slate-700/80 mb-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    </svg>
+                    <blockquote id="quote-text"
+                        class="text-xl sm:text-2xl md:text-[26px] font-medium text-white leading-relaxed tracking-normal mb-5">
+                        „დისციპლინა არის ხიდი მიზნებსა და მათ მიღწევას შორის.“
+                    </blockquote>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-[2px] bg-amber-500/70 rounded-full"></span>
+                    <cite id="quote-author" class="not-italic text-sm sm:text-base font-medium text-slate-300">
+                        ჯიმ რონი
+                    </cite>
+                </div>
+            </div>
+
+            <!-- გამყოფი ხაზი -->
+            <div class="h-px bg-slate-700/60 my-7"></div>
+
+            <!-- მოქმედების ღილაკები -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+
+                <!-- ახალი ციტატის ღილაკი -->
+                <button id="new-quote-btn"
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-semibold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-amber-500/20 cursor-pointer">
+                    <svg id="refresh-icon" class="w-5 h-5 transition-transform duration-300" fill="none"
+                        stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>ახალი ციტატა</span>
+                </button>
+
+                <!-- დამხმარე ღილაკების ჯგუფი (ფავორიტები და კოპირება) -->
+                <div class="grid grid-cols-2 sm:flex items-center gap-3">
+
+                    <!-- ფავორიტებში დამატების ღილაკი -->
+                    <button id="favorite-btn"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700/70 text-slate-200 font-medium text-sm transition-all duration-200 active:scale-[0.98] cursor-pointer">
+                        <svg id="favorite-icon" class="w-5 h-5 text-slate-400 transition-colors duration-200"
+                            fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <span id="favorite-btn-text" class="truncate">ფავორიტებში დამატება</span>
+                    </button>
+
+                    <!-- კოპირების ღილაკი -->
+                    <button id="copy-btn"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700/70 text-slate-200 font-medium text-sm transition-all duration-200 active:scale-[0.98] cursor-pointer">
+                        <svg id="copy-icon" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span id="copy-btn-text">კოპირება</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ფავორიტების სექცია -->
+        <section aria-label="შენახული ფავორიტები" class="mt-12 sm:mt-14">
+            <div class="flex items-center justify-between mb-5 px-1">
+                <div class="flex items-center gap-2.5">
+                    <h2 class="text-lg sm:text-xl font-bold text-white">
+                        შენახული ფავორიტები
+                    </h2>
+                    <span id="favorites-count"
+                        class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-amber-400 border border-slate-700/70">
+                        0
+                    </span>
+                </div>
+                <button id="toggle-favorites-btn"
+                    class="text-xs sm:text-sm text-slate-400 hover:text-slate-200 font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <span id="toggle-favorites-text">ჩაკეცვა</span>
+                    <svg id="toggle-favorites-icon" class="w-4 h-4 transition-transform duration-200" fill="none"
+                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- ფავორიტების სიის კონტეინერი -->
+            <div id="favorites-wrapper" class="transition-all duration-300">
+                <!-- ცარიელი მდგომარეობის შეტყობინება -->
+                <div id="empty-favorites"
+                    class="bg-slate-800/40 border border-dashed border-slate-700/70 rounded-2xl p-8 text-center">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700/60 flex items-center justify-center mx-auto mb-3 text-slate-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <p class="text-slate-300 font-medium text-sm sm:text-base mb-1">
+                        ჯერ არ გაქვთ შენახული ფავორიტი ციტატები
+                    </p>
+                    <p class="text-slate-500 text-xs sm:text-sm">
+                        დააჭირეთ „ფავორიტებში დამატება“ ღილაკს, რომ თქვენთვის საინტერესო ფრაზები აქ შეინახოთ.
+                    </p>
+                </div>
+
+                <!-- შენახული ციტატების ბარათები -->
+                <div id="favorites-list" class="grid grid-cols-1 gap-3.5 hidden">
+                    <!-- დინამიურად გენერირდება JS-ით -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- შეტყობინების (Toast) კომპონენტი -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div
+            class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-sm font-medium shadow-xl">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toast-message">დაკოპირდა!</span>
+        </div>
+    </div>
+
+    <!-- ქვედა კოლონტიტული (Footer) -->
+    <footer class="relative z-10 text-center py-6 px-4 border-t border-slate-800/80 text-slate-500 text-xs">
+        <p>ყოველდღიური ნაბიჯები ქმნის დიდ შედეგებს • შექმნილია შთაგონებისთვის</p>
+    </footer>
+
+    <!-- JavaScript ლოგიკა ცალკე script.js ფაილიდან -->
+    <script src="script.js"></script>
+</body>
+
+</html>
