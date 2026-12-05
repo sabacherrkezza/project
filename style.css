@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #1e293b;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(17, 24, 39, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header h1 span {
+    color: #3b82f6;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+}
+
+.hero {
+    min-height: 350px;
+    background: linear-gradient(90deg,
+            #111827, #334155);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #cbd5e1;
+}
+
+.search-box {
+    margin-top: 25px;
+}
+
+.search-box input {
+    width: 280px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+}
+
+.cars-section {
+    padding: 50px 7%;
+}
+
+.cars-section h2 {
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filters input,
+.filters select {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.car-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.car-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000010;
+    transition: 0.3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+}
+
+.car-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 20px;
+}
+
+.car-info p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.price {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+@media(max-width: 700px) {
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+}
+
+/* Brand transition loading overlay */
+.brand-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, rgba(22, 31, 48, 0.97) 0%, rgba(9, 13, 22, 0.98) 65%, rgba(5, 7, 13, 0.99) 100%);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    user-select: none;
+}
+
+.brand-loader.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    cursor: wait;
+}
+
+.loader-content {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transform: translateY(10px) scale(0.98);
+    transition: transform 0.35s ease;
+}
+
+.brand-loader.is-active .loader-content {
+    transform: translateY(0) scale(1);
+}
+
+.loader-logo {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #f8fafc;
+    margin-bottom: 22px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.loader-logo span {
+    color: #f5c451;
+}
+
+.loader-car-scene {
+    position: relative;
+    width: 220px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loader-car-svg {
+    width: 210px;
+    height: auto;
+    overflow: visible;
+    animation: carCruise 1.4s ease-in-out infinite;
+}
+
+.car-wheel-rear {
+    transform-origin: 64px 51px;
+    animation: wheelSpin 0.55s linear infinite;
+}
+
+.car-wheel-front {
+    transform-origin: 158px 51px;
+    animation: wheelSpin 0.55s linear infinite;
+}
+
+.car-beam {
+    animation: beamPulse 1.4s ease-in-out infinite;
+}
+
+.loader-road {
+    position: relative;
+    width: 200px;
+    height: 2px;
+    margin-top: -6px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+}
+
+.road-dash {
+    position: absolute;
+    top: 0;
+    width: 34px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f5c451, transparent);
+    animation: roadMove 0.9s linear infinite;
+}
+
+.road-dash:nth-child(2) {
+    animation-delay: -0.3s;
+}
+
+.road-dash:nth-child(3) {
+    animation-delay: -0.6s;
+}
+
+.loader-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f8fafc;
+    letter-spacing: 0.4px;
+    margin-bottom: 18px;
+}
+
+.loader-progress-track {
+    width: min(310px, 80vw);
+    height: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    margin-bottom: 14px;
+}
+
+.loader-progress-bar {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #b8860b 0%, #e5b842 45%, #fde68a 75%, #d4af37 100%);
+    box-shadow: 0 0 14px rgba(245, 196, 81, 0.6);
+}
+
+.brand-loader.is-active .loader-progress-bar.is-animating {
+    animation: goldProgress 2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.loader-subtitle {
+    font-size: 14px;
+    color: #cbd5e1;
+    letter-spacing: 0.5px;
+    animation: subtitlePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes carCruise {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2.5px);
+    }
+}
+
+@keyframes wheelSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes beamPulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes roadMove {
+    from {
+        left: 200px;
+    }
+    to {
+        left: -40px;
+    }
+}
+
+@keyframes goldProgress {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes subtitlePulse {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-car-svg,
+    .car-wheel-rear,
+    .car-wheel-front,
+    .car-beam,
+    .road-dash,
+    .loader-subtitle {
+        animation: none;
+    }
+}
